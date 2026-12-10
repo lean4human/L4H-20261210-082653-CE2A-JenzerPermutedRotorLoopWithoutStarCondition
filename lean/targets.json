@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-082653-CE2A-JenzerPermutedRotorLoopWithoutStarCondition",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $V$ be a finite-dimensional real vector space with a nondegenerate quadratic form $q$, and let $\\mathrm{Cl}(V,q)$ be its Clifford algebra. For any integer $k\\ge 1$, suppose $B_1,\\ldots,B_k$ are homogeneous grade-two bivectors with\n\n$$\nB_i^2=-1,\\qquad B_iB_j=-B_jB_i\\quad(i\\ne j).\n$$\n\nFor arbitrary real angles $\\theta_1,\\ldots,\\theta_k$ set $c_i=\\cos(\\theta_i/2)$, $s_i=\\sin(\\theta_i/2)$, $w_i=s_i^2$ and $U_i=c_i+s_iB_i$. For any permutation $\\tau$ of $\\{1,\\ldots,k\\}$ define the ordered rotor loop\n\n$$\n\\Theta_k(\\tau)=(U_1\\cdots U_k)(\\widetilde U_{\\tau(1)}\\cdots\\widetilde U_{\\tau(k)}),\n$$\n\nwhere $\\widetilde U_i$ is Clifford reversion. Write $\\langle x\\rangle_0$ for the scalar (grade-zero) part of $x$, and set\n\n$$\n\\begin{aligned}\n\\eta(m)&=(-1)^m(-1)^{m(m+1)/2},\\\\\n\\iota(\\tau,S)&=\\#\\{(i,j)\\in S\\times S:i<j,\\ \\tau^{-1}(i)>\\tau^{-1}(j)\\}.\n\\end{aligned}\n$$\n\nProve the permuted rotor-loop formula without assuming the star condition.\n\n$$\n\\left\\langle\\Theta_k(\\tau)\\right\\rangle_0\n=\\sum_{S\\subseteq\\{1,\\ldots,k\\}}\n\\eta(|S|)(-1)^{\\iota(\\tau,S)}\n\\prod_{i\\in S}w_i\\prod_{i\\notin S}(1-w_i).\n$$",
+          "title": "Jenzer's conjecture on the permuted rotor-loop formula without the star condition",
+          "value": "The conjecture extends the subset formula for every return permutation to all anticommuting unit bivector families. It asks whether the scalar contributions of unequal subset products always cancel in the aggregate, even when some nonempty subset products have a nonzero scalar part."
+        },
+        "zh": {
+          "statement": "设 $V$ 为有限维实向量空间，$q$ 为其上的非退化二次型，$\\mathrm{Cl}(V,q)$ 为相应的 Clifford 代数。对任意整数 $k\\ge 1$，设 $B_1,\\ldots,B_k$ 为齐次二阶双向量，满足\n\n$$\nB_i^2=-1,\\qquad B_iB_j=-B_jB_i\\quad(i\\ne j).\n$$\n\n任取实角参数 $\\theta_1,\\ldots,\\theta_k$，令 $c_i=\\cos(\\theta_i/2)$、$s_i=\\sin(\\theta_i/2)$、$w_i=s_i^2$ 及 $U_i=c_i+s_iB_i$。对 $\\{1,\\ldots,k\\}$ 的任意置换 $\\tau$，定义有序转子环\n\n$$\n\\Theta_k(\\tau)=(U_1\\cdots U_k)(\\widetilde U_{\\tau(1)}\\cdots\\widetilde U_{\\tau(k)}),\n$$\n\n其中 $\\widetilde U_i$ 表示 Clifford 代数中的反序（reversion）。记 $\\langle x\\rangle_0$ 为 $x$ 的标量（零阶）部分，并令\n\n$$\n\\begin{aligned}\n\\eta(m)&=(-1)^m(-1)^{m(m+1)/2},\\\\\n\\iota(\\tau,S)&=\\#\\{(i,j)\\in S\\times S:i<j,\\ \\tau^{-1}(i)>\\tau^{-1}(j)\\}.\n\\end{aligned}\n$$\n\n证明无需假设星形条件，下列置换转子环公式仍成立。\n\n$$\n\\left\\langle\\Theta_k(\\tau)\\right\\rangle_0\n=\\sum_{S\\subseteq\\{1,\\ldots,k\\}}\n\\eta(|S|)(-1)^{\\iota(\\tau,S)}\n\\prod_{i\\in S}w_i\\prod_{i\\notin S}(1-w_i).\n$$",
+          "title": "Jenzer 关于无需星形条件的置换转子环公式的猜想",
+          "value": "该猜想将任意返回置换的子集公式推广到所有反交换单位双向量族。即使某些非空子集乘积具有非零标量部分，仍要求不同子集乘积产生的标量贡献整体抵消。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nik Jenzer"
+        ],
+        "locator": "§5.4, Theorem 5.5, p. 18, and the scope remark on p. 19 (rendered Remark 5.5, cited as Remark 5.7 in §8.2).",
+        "path": "README.md",
+        "prior_credit": "Jenzer establishes the formula for the identity return permutation in Theorem 5.2 and for arbitrary return permutations under the star condition in Theorem 5.5. The p. 19 scope remark conjectures the unrestricted identity. TrureTuring proves the full conjecture in D5.S3.QuadraticForms.JenzerPermutedRotorLoop.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "13dd0085e6ee6b92c9b50d725758600fbf952e18",
+        "sha256": "fc658bc092deb3e6d9dceec3629cf4439c483481437d51091080da022a2911ac"
+      },
+      "state": "preparing",
+      "target_digest": "10c369605726f3ae7638c7a0c247dd4a8ffb6faaa97282361039ddc26f0bfc71"
+    }
+  }
 }
