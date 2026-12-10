@@ -24,6 +24,30 @@
           "value": "该猜想将任意返回置换的子集公式推广到所有反交换单位双向量族。即使某些非空子集乘积具有非零标量部分，仍要求不同子集乘积产生的标量贡献整体抵消。"
         }
       },
+      "review": {
+        "boundary_cases": "Size one, empty and full subsets, endpoint weights, and both identity and reverse return orders are covered. Empty products equal one.",
+        "correspondence": {
+          "conclusion": "Prove the universal equality between the grade-zero coefficient of the ordered rotor loop and the signed subset sum.",
+          "correspondence": "The frozen English README and both decoded publication languages describe the same objects and hypotheses. Increasing relabeling into Fin k preserves the order comparisons and the two products.",
+          "definitions": "Sections 2.1 and 2.3 define the scalar coefficient, reversion and rotors. Sections 2.4, 5.1 and 5.4 fix the ordered products, periodic sign and restricted inverse inversions.",
+          "hypotheses": "The space is real and finite-dimensional, q is nondegenerate and family size is positive. Each homogeneous bivector squares to negative one and distinct members anticommute. Angles and return permutation are arbitrary.",
+          "reviewer": "site-review-fN6t-KVnVMtZRqr0zliEb_Lsmu27SvQbQhIvwKjhrWU",
+          "scope": "The conjecture covers all permutation orders without the star condition in the type −1 setting. The chain formula, star-family classification, higher grades, powers and longer words are separate obligations.",
+          "source_statement": "Theorem 5.5 on p. 18 states the formula under the star condition. The scope remark on p. 19 proposes dropping it. Section 8.2 on p. 31 identifies this proposal as the conjecture in Remark 5.7."
+        },
+        "dependencies": "Mathlib supplies the Clifford algebra, reversion and the exterior grading. The exterior algebra scalar map reads grade zero, and the finite sums and products use the target’s own definitions.",
+        "domains": "Real finite-dimensional modules with arbitrary nondegenerate quadratic form. Positive natural size, one real angle per index and every permutation of that index set.",
+        "evidence": {
+          "audit_sha256": "cb3e060e7ebd19ed79affcfc179bb290f456d9074f4d9b82ac038e07d184bd42",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ff10925c522c246dee5c5e5e25eb2bf61d18e4f09aaff70703488754985b3258"
+        },
+        "nonvacuity": "The star construction yields admissible families of every size as the dimension varies. The source triangle gives an admissible family violating the star condition.",
+        "preparer": "site-publication-13dd0085e6ee6b92c9b50d725758600fbf952e18",
+        "reviewer": "site-review-fN6t-KVnVMtZRqr0zliEb_Lsmu27SvQbQhIvwKjhrWU",
+        "source_sha256": "fc658bc092deb3e6d9dceec3629cf4439c483481437d51091080da022a2911ac",
+        "target_digest": "10c369605726f3ae7638c7a0c247dd4a8ffb6faaa97282361039ddc26f0bfc71"
+      },
       "source": {
         "authors": [
           "Nik Jenzer"
@@ -34,7 +58,7 @@
         "revision": "13dd0085e6ee6b92c9b50d725758600fbf952e18",
         "sha256": "fc658bc092deb3e6d9dceec3629cf4439c483481437d51091080da022a2911ac"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "10c369605726f3ae7638c7a0c247dd4a8ffb6faaa97282361039ddc26f0bfc71"
     }
   }

@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Size one is included. The empty family at size zero is outside the scope, while the empty subset still enters the sum.",
+      "clause": "ambient-and-size",
+      "conclusion": "Each admissible ambient space and positive size is in the domain of the scalar equality.",
+      "definitions": "The quadratic form determines the Clifford algebra. Increasing relabeling identifies the one-based indices with Fin k.",
+      "dependencies": "Mathlib supplies the real module, FiniteDimensional and QuadraticForm.Nondegenerate predicates and CliffordAlgebra.",
+      "hypotheses": "Section 2.1 assumes a nondegenerate form. The positive-size guard is 1 ≤ k and imposes no upper bound on k.",
+      "nonvacuity": "Section 3.1 constructs an eligible family for each k in the negative-definite algebra Cl(0,k+1).",
+      "quantifiers": "The outer quantifiers cover finite-dimensional real modules, their quadratic forms q, and every positive natural size k.",
+      "scope_and_credit": "Jenzer’s §2.1, p. 8, gives the ambient domain. The family and index range are those used in §5.4, p. 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one the distinct-index requirement is empty, and the grade and square requirements still apply.",
+      "clause": "unit-bivectors",
+      "conclusion": "The formula applies to all such families in the given space, including the triangle family.",
+      "definitions": "IsBivector reads exterior degree two through equivExterior. Products and squares remain native Clifford operations.",
+      "dependencies": "The Mathlib exterior grading and Clifford algebra operations implement the membership, products, squares and signs.",
+      "hypotheses": "The target requires all three family conjuncts and admits bivectors of any rank that satisfy them.",
+      "nonvacuity": "The triangle family in Cl(0,3) satisfies all three conditions and has nonzero scalar triple product.",
+      "quantifiers": "Every member has grade two and square negative one. The anticommutation quantifier tests all distinct pairs.",
+      "scope_and_credit": "Type −1 is Jenzer’s Definition 3.2, p. 10. Definition 3.3 separately defines the star condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero angles give unit rotors and weight zero. An angle equal to π has weight one.",
+      "clause": "rotors-and-weights",
+      "conclusion": "The rotor uses the sine coefficient and the scalar sum uses the weight given by its square.",
+      "definitions": "Cosine and sine use the same half-angle. The rotor adds the embedded cosine and sine times the given bivector.",
+      "dependencies": "Mathlib supplies Real.cos, Real.sin, the scalar embedding algebraMap and scalar multiplication.",
+      "hypotheses": "Every real angle is allowed, including those at which sine or cosine vanishes.",
+      "nonvacuity": "The constant zero angle tuple and angle tuples containing π are available for every admissible family.",
+      "quantifiers": "The angle tuple is universally quantified as Fin k → ℝ, giving one arbitrary real angle per member.",
+      "scope_and_credit": "Jenzer’s Definition 2.5, p. 9, defines the rotor. The notation table on p. 38 records the weight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identity τ gives same-order return. Reverse τ gives inverse-factor cancellation. These coincide at size one.",
+      "clause": "ordered-return-and-reversion",
+      "conclusion": "The loop is the Clifford product of the two ordered words, with the forward word as the left factor.",
+      "definitions": "The forward list follows increasing indices. The return list applies CliffordAlgebra.reverse to each rotor at τ j in list order.",
+      "dependencies": "List.finRange and List.prod preserve factor order. Mathlib CliffordAlgebra.reverse supplies native reversion.",
+      "hypotheses": "Each reversed rotor keeps its scalar coefficient and negates its homogeneous degree-two term.",
+      "nonvacuity": "The source triangle family admits all six permutations, including a three-cycle distinct from identity and reversal.",
+      "quantifiers": "The permutation ranges over all Equiv.Perm (Fin k), using every index once in each factor list.",
+      "scope_and_credit": "Jenzer’s Definition 2.2, p. 8, defines reversion, and Definition 5.2, p. 18, gives the return word.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar coefficient of the unit is one, while a homogeneous degree-two term has grade-zero coefficient zero.",
+      "clause": "scalar-projection",
+      "conclusion": "Only the grade-zero real coefficient of the loop is equated to the real subset sum.",
+      "definitions": "The exterior equivalence gives the graded linear description, and algebraMapInv selects its grade-zero real coefficient.",
+      "dependencies": "Mathlib equivExterior and the exterior scalar map are used to read the output. All word multiplication is Clifford multiplication.",
+      "hypotheses": "The functional is fixed by the Clifford grading, with real values and no free choice of a trace map.",
+      "nonvacuity": "With all angles zero the loop is the unit, giving a scalar projection equal to one.",
+      "quantifiers": "The scalar functional takes a Clifford element for the same q and is applied to every eligible loop in the claim.",
+      "scope_and_credit": "Jenzer’s Definition 2.1, p. 8, defines scalar projection as the empty basis blade coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count is zero on empty and singleton subsets. Reverse order gives m(m−1)/2 and cancels the eta sign.",
+      "clause": "sign-and-inversions",
+      "conclusion": "Each scalar coefficient includes eta of the subset size and minus one to the restricted inversion count.",
+      "definitions": "The filter on S × S tests i<j and τ.symm j<τ.symm i, so the pair has inverted positions in the return list.",
+      "dependencies": "Finset product, filter and cardinality implement the count. The product of consecutive integers in eta is even.",
+      "hypotheses": "The comparison uses the source’s increasing order on indices. It uses only members of the indicated subset.",
+      "nonvacuity": "For a swap of two indices the full pair has one inversion, while both singleton subsets have zero.",
+      "quantifiers": "The sign takes a natural subset size m. The inversion count is evaluated separately on every subset S for the same τ.",
+      "scope_and_credit": "Jenzer’s §5.1, p. 16, gives eta. Definition 5.2, p. 18, gives the restricted inverse-position inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty products equal one. At all-zero angles only the empty subset contributes, and the formula gives one.",
+      "clause": "scalar-equality-and-subsets",
+      "conclusion": "The target asserts equality of the loop’s real scalar projection and the signed subset sum in the proof direction.",
+      "definitions": "The powerset is formed from Finset.univ. The outside product is indexed by its difference with S.",
+      "dependencies": "Mathlib finite sums and products implement the expression with native scalar projection, weights and signs.",
+      "hypotheses": "Each inside factor is its squared sine weight. Each outside factor is one minus that weight, equal to squared cosine.",
+      "nonvacuity": "For size two with both weights one, the full subset contributes negative one for identity and positive one for the swap.",
+      "quantifiers": "The preceding outer quantifiers are universal. The right side sums over all subsets of Fin k.",
+      "scope_and_credit": "Theorem 5.5 on p. 18 supplies the formula under the star condition. The p. 19 remark proposes the unrestricted equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Theorem 5.2 settles the identity order, and the reverse order has unit loop. Other return orders are also included.",
+      "clause": "removal-of-star-condition",
+      "conclusion": "The equality covers families that satisfy the star condition and families that violate it.",
+      "definitions": "The manuscript defines the star condition by scalar vanishing of each nonempty increasing subset product.",
+      "dependencies": "The Lean target imports Mathlib and contains independent definitions of each object used by the universal claim.",
+      "hypotheses": "AnticommutingUnitFamily is the only condition on B. Finite dimension, nondegenerate q and positive k remain in force.",
+      "nonvacuity": "The source triangle has scalar triple product negative one. It is allowed and makes the scope extension substantive.",
+      "quantifiers": "The target ranges over every type −1 family, every real angle function, and every return permutation in the stated domain.",
+      "scope_and_credit": "The p. 19 scope remark is called a conjecture in §8.2, p. 31. TrureTuring supplies the later formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ff10925c522c246dee5c5e5e25eb2bf61d18e4f09aaff70703488754985b3258",
+  "repository": "lean4human/L4H-20261210-082653-CE2A-JenzerPermutedRotorLoopWithoutStarCondition",
+  "reviewer_operation": "site-review-fN6t-KVnVMtZRqr0zliEb_Lsmu27SvQbQhIvwKjhrWU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight anchored clauses cover the real quadratic space, positive size, homogeneous grade-two membership, negative unit squares and pairwise anticommutation, all angles and permutations, ordered products and reversion, scalar projection, period-four sign and restricted inverse inversions, the whole powerset and complement weights, and the removal of the star condition. The fixed text of Jenzer v1 §§2–3, 5.1–5.4 and 8.2 identifies this as the conjectural extension on p. 19. The source’s chain counterexample and its §8.4 questions have different proof obligations.",
+  "source_digest": "fc658bc092deb3e6d9dceec3629cf4439c483481437d51091080da022a2911ac",
+  "target_id": "proposition"
+}
