@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $V$ be a finite-dimensional real vector space with a nondegenerate quadratic form $q$, and let $\\mathrm{Cl}(V,q)$ be its Clifford algebra. For any integer $k\\ge 1$",
+      "id": "ambient-and-size",
+      "lean_fragment": "  ∀ (V : Type) [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]\n    (q : QuadraticForm ℝ V),\n    q.Nondegenerate →\n    ∀ (k : ℕ), 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$B_1,\\ldots,B_k$ are homogeneous grade-two bivectors with\n\n$$\nB_i^2=-1,\\qquad B_iB_j=-B_jB_i\\quad(i\\ne j).\n$$",
+      "id": "unit-bivectors",
+      "lean_fragment": "  (∀ i : Fin k, JenzerRotorLoopTarget.IsBivector q (B i)) ∧\n  (∀ i : Fin k, B i ^ 2 = -1) ∧\n  (∀ i j : Fin k, i ≠ j → B i * B j = -(B j * B i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For arbitrary real angles $\\theta_1,\\ldots,\\theta_k$ set $c_i=\\cos(\\theta_i/2)$, $s_i=\\sin(\\theta_i/2)$, $w_i=s_i^2$ and $U_i=c_i+s_iB_i$.",
+      "id": "rotors-and-weights",
+      "lean_fragment": "noncomputable def JenzerRotorLoopTarget.c {k : ℕ} (θ : Fin k → ℝ) (i : Fin k) : ℝ := Real.cos (θ i / 2)\nnoncomputable def JenzerRotorLoopTarget.s {k : ℕ} (θ : Fin k → ℝ) (i : Fin k) : ℝ := Real.sin (θ i / 2)\nnoncomputable def JenzerRotorLoopTarget.w {k : ℕ} (θ : Fin k → ℝ) (i : Fin k) : ℝ := JenzerRotorLoopTarget.s θ i ^ 2\n\nnoncomputable def JenzerRotorLoopTarget.rotor {V : Type} [AddCommGroup V] [Module ℝ V]\n    {q : QuadraticForm ℝ V} {k : ℕ}\n    (B : Fin k → CliffordAlgebra q) (θ : Fin k → ℝ) (i : Fin k) : CliffordAlgebra q :=\n  algebraMap ℝ (CliffordAlgebra q) (JenzerRotorLoopTarget.c θ i) + JenzerRotorLoopTarget.s θ i • B i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\tau$ of $\\{1,\\ldots,k\\}$ define the ordered rotor loop\n\n$$\n\\Theta_k(\\tau)=(U_1\\cdots U_k)(\\widetilde U_{\\tau(1)}\\cdots\\widetilde U_{\\tau(k)}),\n$$",
+      "id": "ordered-return-and-reversion",
+      "lean_fragment": "  ((List.finRange k).map (JenzerRotorLoopTarget.rotor B θ)).prod\n\nnoncomputable def JenzerRotorLoopTarget.returnProduct {V : Type} [AddCommGroup V] [Module ℝ V]\n    {q : QuadraticForm ℝ V} {k : ℕ}\n    (B : Fin k → CliffordAlgebra q) (θ : Fin k → ℝ)\n    (τ : Equiv.Perm (Fin k)) : CliffordAlgebra q :=\n  ((List.finRange k).map (fun j => CliffordAlgebra.reverse (JenzerRotorLoopTarget.rotor B θ (τ j)))).prod\n\nnoncomputable def JenzerRotorLoopTarget.loop {V : Type} [AddCommGroup V] [Module ℝ V]\n    {q : QuadraticForm ℝ V} {k : ℕ}\n    (B : Fin k → CliffordAlgebra q) (θ : Fin k → ℝ)\n    (τ : Equiv.Perm (Fin k)) : CliffordAlgebra q :=\n  JenzerRotorLoopTarget.chain B θ * JenzerRotorLoopTarget.returnProduct B θ τ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\langle x\\rangle_0$ for the scalar (grade-zero) part of $x$",
+      "id": "scalar-projection",
+      "lean_fragment": "noncomputable def JenzerRotorLoopTarget.scalarProjection {V : Type} [AddCommGroup V] [Module ℝ V]\n    (q : QuadraticForm ℝ V) (x : CliffordAlgebra q) : ℝ :=\n  ExteriorAlgebra.algebraMapInv (CliffordAlgebra.equivExterior q x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n\\eta(m)&=(-1)^m(-1)^{m(m+1)/2},\\\\\n\\iota(\\tau,S)&=\\#\\{(i,j)\\in S\\times S:i<j,\\ \\tau^{-1}(i)>\\tau^{-1}(j)\\}.\n\\end{aligned}\n$$",
+      "id": "sign-and-inversions",
+      "lean_fragment": "noncomputable def JenzerRotorLoopTarget.inversionCount {k : ℕ} (τ : Equiv.Perm (Fin k)) (S : Finset (Fin k)) : ℕ :=\n  ((S ×ˢ S).filter (fun ij => ij.1 < ij.2 ∧ τ.symm ij.2 < τ.symm ij.1)).card\n\nnoncomputable def JenzerRotorLoopTarget.eta (m : ℕ) : ℝ := (-1 : ℝ) ^ m * (-1 : ℝ) ^ (m * (m + 1) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\left\\langle\\Theta_k(\\tau)\\right\\rangle_0\n=\\sum_{S\\subseteq\\{1,\\ldots,k\\}}\n\\eta(|S|)(-1)^{\\iota(\\tau,S)}\n\\prod_{i\\in S}w_i\\prod_{i\\notin S}(1-w_i).\n$$",
+      "id": "scalar-equality-and-subsets",
+      "lean_fragment": "      JenzerRotorLoopTarget.scalarProjection q (JenzerRotorLoopTarget.loop B θ τ) =\n        ∑ S ∈ (Finset.univ : Finset (Fin k)).powerset,\n          JenzerRotorLoopTarget.eta S.card *\n            (-1 : ℝ) ^ JenzerRotorLoopTarget.inversionCount τ S *\n            (∏ i ∈ S, JenzerRotorLoopTarget.w θ i) *\n              ∏ i ∈ Finset.univ \\ S, (1 - JenzerRotorLoopTarget.w θ i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the permuted rotor-loop formula without assuming the star condition.",
+      "id": "removal-of-star-condition",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type) [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]\n    (q : QuadraticForm ℝ V),\n    q.Nondegenerate →\n    ∀ (k : ℕ), 1 ≤ k →\n    ∀ (B : Fin k → CliffordAlgebra q),\n      JenzerRotorLoopTarget.AnticommutingUnitFamily q k B →\n    ∀ (θ : Fin k → ℝ) (τ : Equiv.Perm (Fin k)),\n      JenzerRotorLoopTarget.scalarProjection q (JenzerRotorLoopTarget.loop B θ τ) =",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-13dd0085e6ee6b92c9b50d725758600fbf952e18",
+  "reading": {
+    "en": {
+      "contribution": "The target formulates the equality using genuine grade-two Clifford bivectors, every return permutation and the native grade-zero coefficient. It preserves the paper’s quadratic-space and type −1 family assumptions.",
+      "credit": "Nik Jenzer is the listed author and proposer. The role disclosure credits Perplexity with mathematical development and credits Jenzer with posing the question, editing and releasing the work. TrureTuring’s fixed declaration is the later formal proof.",
+      "motivation": "The paper shows that the termwise pairing proof for identity return order breaks down for other return orders. The conjecture asks whether the same scalar formula survives without the star condition.",
+      "statement": "Let $V$ be a finite-dimensional real vector space with a nondegenerate quadratic form $q$, and let $\\mathrm{Cl}(V,q)$ be its Clifford algebra. For any integer $k\\ge 1$, suppose $B_1,\\ldots,B_k$ are homogeneous grade-two bivectors with\n\n$$\nB_i^2=-1,\\qquad B_iB_j=-B_jB_i\\quad(i\\ne j).\n$$\n\nFor arbitrary real angles $\\theta_1,\\ldots,\\theta_k$ set $c_i=\\cos(\\theta_i/2)$, $s_i=\\sin(\\theta_i/2)$, $w_i=s_i^2$ and $U_i=c_i+s_iB_i$. For any permutation $\\tau$ of $\\{1,\\ldots,k\\}$ define the ordered rotor loop\n\n$$\n\\Theta_k(\\tau)=(U_1\\cdots U_k)(\\widetilde U_{\\tau(1)}\\cdots\\widetilde U_{\\tau(k)}),\n$$\n\nwhere $\\widetilde U_i$ is Clifford reversion. Write $\\langle x\\rangle_0$ for the scalar (grade-zero) part of $x$, and set\n\n$$\n\\begin{aligned}\n\\eta(m)&=(-1)^m(-1)^{m(m+1)/2},\\\\\n\\iota(\\tau,S)&=\\#\\{(i,j)\\in S\\times S:i<j,\\ \\tau^{-1}(i)>\\tau^{-1}(j)\\}.\n\\end{aligned}\n$$\n\nProve the permuted rotor-loop formula without assuming the star condition.\n\n$$\n\\left\\langle\\Theta_k(\\tau)\\right\\rangle_0\n=\\sum_{S\\subseteq\\{1,\\ldots,k\\}}\n\\eta(|S|)(-1)^{\\iota(\\tau,S)}\n\\prod_{i\\in S}w_i\\prod_{i\\notin S}(1-w_i).\n$$",
+      "title": "Jenzer's conjecture on the permuted rotor-loop formula without the star condition"
+    },
+    "zh": {
+      "contribution": "目标用齐次二阶 Clifford 双向量、任意返回置换和原生零阶标量投影表达该等式，保留原论文的实二次空间和负一型反交换单位族假设。",
+      "credit": "论文署名作者及提问者为 Nik Jenzer。原文分工声明将数学发展归于 Perplexity，将提出问题、编辑与发布归于 Jenzer。TrureTuring 的固定声明给出后续形式化证明。",
+      "motivation": "论文指出，同序返回的逐项配对抵消对一般置换不再适用。猜想询问在不假设星形条件的情况下，标量子集公式是否仍然成立。",
+      "statement": "设 $V$ 为有限维实向量空间，$q$ 为其上的非退化二次型，$\\mathrm{Cl}(V,q)$ 为相应的 Clifford 代数。对任意整数 $k\\ge 1$，设 $B_1,\\ldots,B_k$ 为齐次二阶双向量，满足\n\n$$\nB_i^2=-1,\\qquad B_iB_j=-B_jB_i\\quad(i\\ne j).\n$$\n\n任取实角参数 $\\theta_1,\\ldots,\\theta_k$，令 $c_i=\\cos(\\theta_i/2)$、$s_i=\\sin(\\theta_i/2)$、$w_i=s_i^2$ 及 $U_i=c_i+s_iB_i$。对 $\\{1,\\ldots,k\\}$ 的任意置换 $\\tau$，定义有序转子环\n\n$$\n\\Theta_k(\\tau)=(U_1\\cdots U_k)(\\widetilde U_{\\tau(1)}\\cdots\\widetilde U_{\\tau(k)}),\n$$\n\n其中 $\\widetilde U_i$ 表示 Clifford 代数中的反序（reversion）。记 $\\langle x\\rangle_0$ 为 $x$ 的标量（零阶）部分，并令\n\n$$\n\\begin{aligned}\n\\eta(m)&=(-1)^m(-1)^{m(m+1)/2},\\\\\n\\iota(\\tau,S)&=\\#\\{(i,j)\\in S\\times S:i<j,\\ \\tau^{-1}(i)>\\tau^{-1}(j)\\}.\n\\end{aligned}\n$$\n\n证明无需假设星形条件，下列置换转子环公式仍成立。\n\n$$\n\\left\\langle\\Theta_k(\\tau)\\right\\rangle_0\n=\\sum_{S\\subseteq\\{1,\\ldots,k\\}}\n\\eta(|S|)(-1)^{\\iota(\\tau,S)}\n\\prod_{i\\in S}w_i\\prod_{i\\notin S}(1-w_i).\n$$",
+      "title": "Jenzer 关于无需星形条件的置换转子环公式的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-082653-CE2A-JenzerPermutedRotorLoopWithoutStarCondition",
+  "review_scope": {
+    "boundary_cases": "Size one, empty and full subsets, endpoint weights, and both identity and reverse return orders are covered. Empty products equal one.",
+    "correspondence": {
+      "conclusion": "Prove the universal equality between the grade-zero coefficient of the ordered rotor loop and the signed subset sum.",
+      "correspondence": "The frozen English README and both decoded publication languages describe the same objects and hypotheses. Increasing relabeling into Fin k preserves the order comparisons and the two products.",
+      "definitions": "Sections 2.1 and 2.3 define the scalar coefficient, reversion and rotors. Sections 2.4, 5.1 and 5.4 fix the ordered products, periodic sign and restricted inverse inversions.",
+      "hypotheses": "The space is real and finite-dimensional, q is nondegenerate and family size is positive. Each homogeneous bivector squares to negative one and distinct members anticommute. Angles and return permutation are arbitrary.",
+      "reviewer": "site-review-fN6t-KVnVMtZRqr0zliEb_Lsmu27SvQbQhIvwKjhrWU",
+      "scope": "The conjecture covers all permutation orders without the star condition in the type −1 setting. The chain formula, star-family classification, higher grades, powers and longer words are separate obligations.",
+      "source_statement": "Theorem 5.5 on p. 18 states the formula under the star condition. The scope remark on p. 19 proposes dropping it. Section 8.2 on p. 31 identifies this proposal as the conjecture in Remark 5.7."
+    },
+    "dependencies": "Mathlib supplies the Clifford algebra, reversion and the exterior grading. The exterior algebra scalar map reads grade zero, and the finite sums and products use the target’s own definitions.",
+    "domains": "Real finite-dimensional modules with arbitrary nondegenerate quadratic form. Positive natural size, one real angle per index and every permutation of that index set.",
+    "nonvacuity": "The star construction yields admissible families of every size as the dimension varies. The source triangle gives an admissible family violating the star condition.",
+    "preparer": "site-publication-13dd0085e6ee6b92c9b50d725758600fbf952e18",
+    "reviewer": "site-review-fN6t-KVnVMtZRqr0zliEb_Lsmu27SvQbQhIvwKjhrWU",
+    "source_sha256": "fc658bc092deb3e6d9dceec3629cf4439c483481437d51091080da022a2911ac",
+    "target_digest": "10c369605726f3ae7638c7a0c247dd4a8ffb6faaa97282361039ddc26f0bfc71"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nik Jenzer"
+    ],
+    "locator": "§5.4, Theorem 5.5, p. 18, and the scope remark on p. 19 (rendered Remark 5.5, cited as Remark 5.7 in §8.2).",
+    "path": "README.md",
+    "prior_credit": "Jenzer establishes the formula for the identity return permutation in Theorem 5.2 and for arbitrary return permutations under the star condition in Theorem 5.5. The p. 19 scope remark conjectures the unrestricted identity. TrureTuring proves the full conjecture in D5.S3.QuadraticForms.JenzerPermutedRotorLoop.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "13dd0085e6ee6b92c9b50d725758600fbf952e18",
+    "sha256": "fc658bc092deb3e6d9dceec3629cf4439c483481437d51091080da022a2911ac"
+  },
+  "source_digest": "fc658bc092deb3e6d9dceec3629cf4439c483481437d51091080da022a2911ac",
+  "sources": {
+    "README.md": {
+      "sha256": "fc658bc092deb3e6d9dceec3629cf4439c483481437d51091080da022a2911ac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Trigonometric\nimport Mathlib.Algebra.CharP.Invertible\nimport Mathlib.LinearAlgebra.CliffordAlgebra.Contraction\nimport Mathlib.LinearAlgebra.QuadraticForm.Radical\nimport Mathlib.Tactic.NoncommRing\n\n/- Definitions adapted from TrureTuring (Apache-2.0),\n   D5/S3/QuadraticForms/JenzerPermutedRotorLoopAlgebra.lean\n   at 1161e97e2525bf5f234321685d4420c8c52f30a4.\n   Homogeneous grade-two elements and the native scalar projection are used. -/\n\nnoncomputable def JenzerRotorLoopTarget.scalarProjection {V : Type} [AddCommGroup V] [Module ℝ V]\n    (q : QuadraticForm ℝ V) (x : CliffordAlgebra q) : ℝ :=\n  ExteriorAlgebra.algebraMapInv (CliffordAlgebra.equivExterior q x)\n\ndef JenzerRotorLoopTarget.IsBivector {V : Type} [AddCommGroup V] [Module ℝ V]\n    (q : QuadraticForm ℝ V) (x : CliffordAlgebra q) : Prop :=\n  CliffordAlgebra.equivExterior q x ∈ ExteriorAlgebra.exteriorPower ℝ 2 V\n\ndef JenzerRotorLoopTarget.AnticommutingUnitFamily {V : Type} [AddCommGroup V] [Module ℝ V]\n    (q : QuadraticForm ℝ V) (k : ℕ)\n    (B : Fin k → CliffordAlgebra q) : Prop :=\n  (∀ i : Fin k, JenzerRotorLoopTarget.IsBivector q (B i)) ∧\n  (∀ i : Fin k, B i ^ 2 = -1) ∧\n  (∀ i j : Fin k, i ≠ j → B i * B j = -(B j * B i))\n\nnoncomputable def JenzerRotorLoopTarget.c {k : ℕ} (θ : Fin k → ℝ) (i : Fin k) : ℝ := Real.cos (θ i / 2)\nnoncomputable def JenzerRotorLoopTarget.s {k : ℕ} (θ : Fin k → ℝ) (i : Fin k) : ℝ := Real.sin (θ i / 2)\nnoncomputable def JenzerRotorLoopTarget.w {k : ℕ} (θ : Fin k → ℝ) (i : Fin k) : ℝ := JenzerRotorLoopTarget.s θ i ^ 2\n\nnoncomputable def JenzerRotorLoopTarget.rotor {V : Type} [AddCommGroup V] [Module ℝ V]\n    {q : QuadraticForm ℝ V} {k : ℕ}\n    (B : Fin k → CliffordAlgebra q) (θ : Fin k → ℝ) (i : Fin k) : CliffordAlgebra q :=\n  algebraMap ℝ (CliffordAlgebra q) (JenzerRotorLoopTarget.c θ i) + JenzerRotorLoopTarget.s θ i • B i\n\nnoncomputable def JenzerRotorLoopTarget.chain {V : Type} [AddCommGroup V] [Module ℝ V]\n    {q : QuadraticForm ℝ V} {k : ℕ}\n    (B : Fin k → CliffordAlgebra q) (θ : Fin k → ℝ) : CliffordAlgebra q :=\n  ((List.finRange k).map (JenzerRotorLoopTarget.rotor B θ)).prod\n\nnoncomputable def JenzerRotorLoopTarget.returnProduct {V : Type} [AddCommGroup V] [Module ℝ V]\n    {q : QuadraticForm ℝ V} {k : ℕ}\n    (B : Fin k → CliffordAlgebra q) (θ : Fin k → ℝ)\n    (τ : Equiv.Perm (Fin k)) : CliffordAlgebra q :=\n  ((List.finRange k).map (fun j => CliffordAlgebra.reverse (JenzerRotorLoopTarget.rotor B θ (τ j)))).prod\n\nnoncomputable def JenzerRotorLoopTarget.loop {V : Type} [AddCommGroup V] [Module ℝ V]\n    {q : QuadraticForm ℝ V} {k : ℕ}\n    (B : Fin k → CliffordAlgebra q) (θ : Fin k → ℝ)\n    (τ : Equiv.Perm (Fin k)) : CliffordAlgebra q :=\n  JenzerRotorLoopTarget.chain B θ * JenzerRotorLoopTarget.returnProduct B θ τ\n\nnoncomputable def JenzerRotorLoopTarget.inversionCount {k : ℕ} (τ : Equiv.Perm (Fin k)) (S : Finset (Fin k)) : ℕ :=\n  ((S ×ˢ S).filter (fun ij => ij.1 < ij.2 ∧ τ.symm ij.2 < τ.symm ij.1)).card\n\nnoncomputable def JenzerRotorLoopTarget.eta (m : ℕ) : ℝ := (-1 : ℝ) ^ m * (-1 : ℝ) ^ (m * (m + 1) / 2)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]\n    (q : QuadraticForm ℝ V),\n    q.Nondegenerate →\n    ∀ (k : ℕ), 1 ≤ k →\n    ∀ (B : Fin k → CliffordAlgebra q),\n      JenzerRotorLoopTarget.AnticommutingUnitFamily q k B →\n    ∀ (θ : Fin k → ℝ) (τ : Equiv.Perm (Fin k)),\n      JenzerRotorLoopTarget.scalarProjection q (JenzerRotorLoopTarget.loop B θ τ) =\n        ∑ S ∈ (Finset.univ : Finset (Fin k)).powerset,\n          JenzerRotorLoopTarget.eta S.card *\n            (-1 : ℝ) ^ JenzerRotorLoopTarget.inversionCount τ S *\n            (∏ i ∈ S, JenzerRotorLoopTarget.w θ i) *\n              ∏ i ∈ Finset.univ \\ S, (1 - JenzerRotorLoopTarget.w θ i)\n",
+    "state": "preparing",
+    "target_digest": "10c369605726f3ae7638c7a0c247dd4a8ffb6faaa97282361039ddc26f0bfc71"
+  },
+  "target_id": "proposition"
+}
